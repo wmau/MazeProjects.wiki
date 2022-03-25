@@ -26,6 +26,16 @@ Each entry in `RR.data[mouse]` is a dictionary that contains data separated by s
       * `RR.data[mouse][session].behavior.data['learning']` is deprecated, but info can be found [here](https://github.com/wmau/MazeProjects/blob/b2f77f2e648c02bd7093436259c4fbe7f7d842a8/CircleTrack/BehaviorFunctions.py#L1396).
     * `RR.data[mouse][session].behavior.meta` is not commonly accessed.
     * `RR.data[mouse][session].behavior.sdt` is the output from this [function](https://github.com/wmau/MazeProjects/blob/b2f77f2e648c02bd7093436259c4fbe7f7d842a8/CircleTrack/BehaviorFunctions.py#L1325).
+  * `RR.data[mouse][session].imaging is a dictionary with intuitive keys if you understand Minian outputs. 
+    * `RR.data[mouse][session].imaging['spike_times'] is a neuron-length list of arrays that contain the frame numbers where there was a above-threshold S value. `...['spike_mags']` contains the magnitudes of these spikes. 
+  * `RR.data[mouse][session].meta` contains lots of metadata about the session. 
+    * `RR.data[mouse][session].meta['folder']` is the directory of the session. 
+    * `RR.data[mouse][session].meta['spatial_bin_size']` is the spatial bin size of all analyses in radians (corresponds roughly to 2 cm in our environment). 
+    * `RR.data[mouse][session].meta['S_std_thresh']` is deprecated. 
+    * `RR.data[mouse][session].meta['threshold']` is the velocity threshold that was passed when computing `PlaceFields`, in cm/s. 
+    * `RR.data[mouse][session].meta['local']` is a boolean that indicates whether it loaded data in from csstorage (False) or locally from my machine (True). 
+    * `RR.data[mouse][session].meta['paths']` is a dictionary that contains useful file paths. 
+
 
 
 `RR.meta` is a dictionary that has useful lists for session and mouse names. 
