@@ -23,7 +23,7 @@ Each entry in `RR.data[mouse]` is a dictionary that contains data separated by s
         * t = time in ms. 
       * `RR.data[mouse][session].behavior.data['ports']` and `...['lin_ports']` are the approximate locations of the reward ports (identified by the position of the mouse when it licks) in xy space and polar space. 
       * `RR.data[mouse][session].behavior.data['all_licks'] is a (trial, port) array of number of licks at each port on each trial. 
-      * `RR.data[mouse][session].behavior.data['learning'] is deprecated, but info can be found [here].(https://github.com/wmau/MazeProjects/blob/b2f77f2e648c02bd7093436259c4fbe7f7d842a8/CircleTrack/BehaviorFunctions.py#L1396)
+      * `RR.data[mouse][session].behavior.data['learning'] is deprecated, but info can be found [here](https://github.com/wmau/MazeProjects/blob/b2f77f2e648c02bd7093436259c4fbe7f7d842a8/CircleTrack/BehaviorFunctions.py#L1396).
        
 
 
