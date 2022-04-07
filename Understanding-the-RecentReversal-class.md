@@ -3,7 +3,7 @@
 
 `RR.data` is a dictionary that contains the data separated by each mouse and each entry in `RR.data[mouse]` is a dictionary that contains data separated by session: each entry in `RR.data[mouse][session]` is a `CalciumSession` [instance](https://github.com/wmau/MazeProjects/blob/master/CircleTrack/MiniscopeFunctions.py#L35) with 5 attributes. 
 
-In short, the class instance looks like this:
+In short, the `RR` instance looks like this:
 ```
 RR.data 
 |-- mouse1
@@ -64,26 +64,34 @@ RR.data
 
 # Spatial fields
 `RR.data[mouse][session].spatial` is a `PlaceFields` [instance](https://github.com/wmau/CaImaging/blob/master/CaImaging/PlaceFields.py#L16), computed from the `(neuron, time)` S matrix. 
-* `RR.data[mouse][session].spatial.data['t']` is the timestamp in milliseconds.
-* `RR.data[mouse][session].spatial.data['x']` is the position of the mouse in polar coordinates (radians). 
-* `RR.data[mouse][session].spatial.data['y']` is a dummy array of 0s since the linearized data is 1-D. 
-* `RR.data[mouse][session].spatial.data['neural']` is the `(neuron, time)` matrix (usually S) that place fields will be extracted from. 
-* `RR.data[mouse][session].spatial.data['velocity']` is the velocity of the mouse in cm/s.
-* `RR.data[mouse][session].spatial.data['running']` is a boolean array that is `True` when the mouse is running above the velocity threshold. Only these periods are analyzed for place fields. 
-* `RR.data[mouse][session].spatial.data['occupany_map']` is a `(# spatial bins,)` array that contains the number of frames where the mouse is running inside that spatial bin. 
-* `RR.data[mouse][session].spatial.data['placefields']` is `(neuron, spatial bin)` array that describes the 1D histogram of calcium activity, binned in space, and weighted by `S` intensity. This data is NOT normalized by occupancy. 
-* `RR.data[mouse][session].spatial.data['placefields_normalized']` is the same as the above, but normalized (divided by) the occupancy map. 
-* `RR.data[mouse][session].spatial.data['spatial_info']` is a list of spatial information in bits/spike. I typically do not use this measure for the reasons discussed here: https://pubmed.ncbi.nlm.nih.gov/29432886/. 
-* `RR.data[mouse][session].spatial.data['spatial_info_z']` is the measure I use instead, which is the spatial information z-scored relative to a distribution of spatial information computed from 500 shuffles. In short, I shift the calcium activity time series by a random amount each shuffle, then compute the spatial information. I do this 500 times to make the surrogate distribution. 
-* `RR.data[mouse][session].spatial.data['spatial_info_pvals']` is an array of p-values describing the statistical significance of the real spatial information compared to the surrogate (likelihood of having this high spatial information compared to chance). 
-* `RR.data[mouse][session].spatial.data['placefield_centers']` is basically the `np.argmax` of `placefields_normalized`. 
-* `RR.data[mouse][session].spatial.data['trial_occupancy']` is a `(trial, spatial bin)` array, basically like `occupancy_map`, but split into trials. 
-* `RR.data[mouse][session].spatial.data['rasters']` is a `(neuron, trial, spatial bin)` array that describes the spatial activity per trial extracted from binarized `S`. This is NOT normalized by `trial_occupancy`. 
-* `RR.data[mouse][session].spatial.data['place_cells']` is an array that contains the index of every cell that met statistical criteria to be classified as a place cell. The default criteria are: 
-  * At least 40 calcium transients in its raster.
-  * Spatial information p-value < 0.001. 
+* `RR.data[mouse][session].spatial.data` contains actual data about behavior and neural activity. 
+  * `RR.data[mouse][session].spatial.data['t']` is the timestamp in milliseconds.
+  * `RR.data[mouse][session].spatial.data['x']` is the position of the mouse in polar coordinates (radians). 
+  * `RR.data[mouse][session].spatial.data['y']` is a dummy array of 0s since the linearized data is 1-D. 
+  * `RR.data[mouse][session].spatial.data['neural']` is the `(neuron, time)` matrix (usually S) that place fields will be extracted from. 
+  * `RR.data[mouse][session].spatial.data['velocity']` is the velocity of the mouse in cm/s.
+  * `RR.data[mouse][session].spatial.data['running']` is a boolean array that is `True` when the mouse is running above the velocity threshold. Only these periods are analyzed for place fields. 
+  * `RR.data[mouse][session].spatial.data['occupany_map']` is a `(# spatial bins,)` array that contains the number of frames where the mouse is running inside that spatial bin. 
+  * `RR.data[mouse][session].spatial.data['placefields']` is `(neuron, spatial bin)` array that describes the 1D histogram of calcium activity, binned in space, and weighted by `S` intensity. This data is NOT normalized by occupancy. 
+  * `RR.data[mouse][session].spatial.data['placefields_normalized']` is the same as the above, but normalized (divided by) the occupancy map. 
+  * `RR.data[mouse][session].spatial.data['spatial_info']` is a list of spatial information in bits/spike. I typically do not use this measure for the reasons discussed here: https://pubmed.ncbi.nlm.nih.gov/29432886/. 
+  * `RR.data[mouse][session].spatial.data['spatial_info_z']` is the measure I use instead, which is the spatial information z-scored relative to a distribution of spatial information computed from 500 shuffles. In short, I shift the calcium activity time series by a random amount each shuffle, then compute the spatial information. I do this 500 times to make the surrogate distribution. 
+  * `RR.data[mouse][session].spatial.data['spatial_info_pvals']` is an array of p-values describing the statistical significance of the real spatial information compared to the surrogate (likelihood of having this high spatial information compared to chance). 
+  * `RR.data[mouse][session].spatial.data['placefield_centers']` is basically the `np.argmax` of `placefields_normalized`. 
+  * `RR.data[mouse][session].spatial.data['trial_occupancy']` is a `(trial, spatial bin)` array, basically like `occupancy_map`, but split into trials. 
+  * `RR.data[mouse][session].spatial.data['rasters']` is a `(neuron, trial, spatial bin)` array that describes the spatial activity per trial extracted from binarized `S`. This is NOT normalized by `trial_occupancy`. 
+  * `RR.data[mouse][session].spatial.data['place_cells']` is an array that contains the index of every cell that met statistical criteria to be classified as a place cell. The default criteria are: 
+    * At least 25 calcium transients in its raster.
+    * Spatial information p-value < 0.001. 
+* `RR.data[mouse][session].spatial.meta` contains information about the data that went into `PlaceFields`. 
+  * `RR.data[mouse][session].spatial.meta['circular']` is a boolean indicating whether the position data was linearized into polar coordinates. 
+  * `RR.data[mouse][session].spatial.meta['bin_size']` is the spatial bin size in radians. The default is 0.05, which corresponds roughly to 2 cm. 
+  * `RR.data[mouse][session].spatial.meta['velocity_threshold']` is in cm/s. Velocity above this value means the data at that timestamp will be considered for place field analysis. 
+  * `RR.data[mouse][session].spatial.meta['place_cell_pval']` is the p-value threshold for a cell to be considered a place cell. 
+  * `RR.data[mouse][session].spatial.meta['place_cell_transient_threshold']` is the minimum number of transients during running to be in consideration for place cell status. 
 
 
+# Metadata 
 `RR.meta` is a dictionary that has useful lists for session and mouse names. 
 
 `RR.save_configs` is a dictionary that has useful metadata for saving figures. 
