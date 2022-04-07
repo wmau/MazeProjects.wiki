@@ -85,13 +85,18 @@ RR.data
     * Spatial information p-value < 0.001. 
 * `RR.data[mouse][session].spatial.meta` contains information about the data that went into `PlaceFields`. 
   * `RR.data[mouse][session].spatial.meta['circular']` is a boolean indicating whether the position data was linearized into polar coordinates. 
-  * `RR.data[mouse][session].spatial.meta['bin_size']` is the spatial bin size in radians. The default is 0.05, which corresponds roughly to 2 cm. 
-  * `RR.data[mouse][session].spatial.meta['velocity_threshold']` is in cm/s. Velocity above this value means the data at that timestamp will be considered for place field analysis. 
+  * `RR.data[mouse][session].spatial.meta['bin_size']` is the spatial bin size in radians. The default is 0.05, which corresponds roughly to 2 cm. This value is inherited from `RR.data[mouse][session].meta['spatial_bin_size']`. 
+  * `RR.data[mouse][session].spatial.meta['velocity_threshold']` is in cm/s. Velocity above this value means the data at that timestamp will be considered for place field analysis. This value is inherited from `RR.data[mouse][session].meta['threshold']`. 
   * `RR.data[mouse][session].spatial.meta['place_cell_pval']` is the p-value threshold for a cell to be considered a place cell. 
   * `RR.data[mouse][session].spatial.meta['place_cell_transient_threshold']` is the minimum number of transients during running to be in consideration for place cell status. 
 
 
 # Metadata 
-`RR.meta` is a dictionary that has useful lists for session and mouse names. 
+`RR.data[mouse][session].meta` is a dictionary that contains metadata about certain preprocessing steps and also directories where data lives. 
+* `RR.data[mouse][session].meta['folder']` is the path to the original dataset on csstorage. 
+* `RR.data[mouse][session].meta['spatial_bin_size']` is the spatial bin size in radians that gets fed into `PlaceFields`. 
+* `RR.data[mouse][session].meta['S_std_thresh']` is deprecated. 
+* `RR.data[mouse][session].meta['threshold']` is the speed threshold for `PlaceField` in cm/s. 
+* `RR.data[mouse][session].meta['local']` is a boolean. That's it. Just kidding. This is complicated. When it's `True`, it converts the path in `RR.data[mouse][session].meta['folder'] into the local equivalent. This means that it assumes you have preprocessed `CalciumSession` data on a local drive. By default, this is `D:\Projects` from this [function](https://github.com/wmau/MazeProjects/blob/9103e2d0ab1fad659b10d4a9d6e76d914258f0b2/CircleTrack/utils.py#L895). This means that you have run `CalciumSession` on that session already and saved a bunch of `pkl` files on a local drive. If the input argument `local` is `True`, `CalciumSession` will search for `pkl` files corresponding to `imaging`, `behavior`, etc. in the local equivalent. It assumes the local equivalent has the same directory structure as csstorage. If it doesn't find those `pkl` files, it'll just compute everything again and save them in that directory. 
 
 `RR.save_configs` is a dictionary that has useful metadata for saving figures. 
