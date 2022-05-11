@@ -114,3 +114,5 @@ from CircleTrack.Chemogenetics import Chemogenetics
 C = Chemogenetics(mice, actuator="DREADDs" or "PSAM")
 ```
 Replace `mice` with the appropriate list of mice. The list as of this writing is described in the `__main__` of `CircleTrack.Chemogenetics`, which has certain exclusions. 
+
+Currently there is no infrastructure that supports calcium imaging mice that also undergo some chemogenetic manipulation. However, the `RecentReversal` class could be modified to do this. 
