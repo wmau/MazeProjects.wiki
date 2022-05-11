@@ -108,7 +108,7 @@ RR = RecentReversal([
 ```
 
 # Adding new data to a chemogenetics study
-To add new data to a chemogenetics study using either DREADDs or PSAM, follow the same directions as above, but omitting all the calcium imaging related items. Just add the mouse to the SQLite database and follow the steps for Behavior. Then instead of `CircleTrack.RecentReversal`, go to `CircleTrack.Chemogenetics` and add mice to the `grouped_mice` dictionary under the appropriate actuator (DREADDs or PSAM). Then run:
+To add new data to a chemogenetics study using either DREADDs or PSAM, follow the same directions as above, but omitting all the calcium imaging related items. Just add the mice to the SQLite database and follow the steps for Behavior. Then instead of `CircleTrack.RecentReversal`, go to `CircleTrack.Chemogenetics` and add mice to the `grouped_mice` dictionary under the appropriate actuator (DREADDs or PSAM). Then run:
 ```
 from CircleTrack.Chemogenetics import Chemogenetics
 C = Chemogenetics(mice, actuator="DREADDs" or "PSAM")
