@@ -1,1 +1,1 @@
-Welcome to the MazeProjects wiki! The menu bar on the left contains links that will direct you to pages on how to add new datasets to the current one and what data structures currently exist. 
+Welcome to the MazeProjects wiki! The menu bar on the right contains links that will direct you to pages on how to add new datasets to the current one and what data structures currently exist. 
