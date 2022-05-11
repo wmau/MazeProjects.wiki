@@ -81,7 +81,7 @@ This will do a lot of stuff. It will sync miniscope and calcium imaging, compute
 
 After this finishes running, we will transfer the `.pkl` files locally for faster loading. Make a copy of the session folder with identical directory hierarchy under `D:\Projects\RemoteReversal\Data\MouseName\Date\Session`. However, you no longer need any video files in the local disk. And you should not need any Minian files either (those should be saved in `SyncedData.pkl`). Running `C = CalciumSession(session_folder, local=True)` should now work and should load in your data faster than `local=False`. Note that the `session_folder` input will still be the csstorage path, NOT the local path. My function automatically redirects to the local directory. This is vestigial behavior and not optimal so sorry.
 
-# Loading up the entire database, with the newly added dataset
+# Loading up the entire dataset
 In `CircleTrack.RecentReversal`, if you ran any aged mice, add them to the `aged_mice` list at the top of the `.py` file. Any mice not in this list will automatically be classified as young. Now, run the following: 
 ```
 from CircleTrack.RecentReversal import RecentReversal
@@ -106,3 +106,11 @@ RR = RecentReversal([
         behavior_only=False,
     )
 ```
+
+# Adding new data to a chemogenetics study
+To add new data to a chemogenetics study using either DREADDs or PSAM, follow the same directions as above, but omitting all the calcium imaging related items. Just add the mouse to the SQLite database and follow the steps for Behavior. Then instead of `CircleTrack.RecentReversal`, go to `CircleTrack.Chemogenetics` and add mice to the `grouped_mice` dictionary under the appropriate actuator (DREADDs or PSAM). Then run:
+```
+from CircleTrack.Chemogenetics import Chemogenetics
+C = Chemogenetics(mice, actuator="DREADDs" or "PSAM")
+```
+Replace `mice` with the appropriate list of mice. The list as of this writing is described in the `__main__` of `CircleTrack.Chemogenetics`, which has certain exclusions. 
