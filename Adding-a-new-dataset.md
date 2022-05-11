@@ -1,12 +1,22 @@
-# Folder locations
+# Folder structure and SQLite database
 To add a new dataset, it is important that the mouse has finished all 5 days of the experiment (Training1-4 and Reversal). 
 
 First, add the mouse name, birthdate, and sex to the Excel spreadsheet mouse_info.csv in `csstorage\Will`. Make sure the mouse name is unique. 
 
-Data from Miniscope and behavioral recordings should be moved to `csstorage\Will\RemoteReversal\Data` and should follow the folder hierarchy of mouse -> day (YYYY_MM_DD_GoalsX, where X∈[1-4] or YYYY_MM_DD_Reversal) -> session (HH_MM_SS). 
+Data from Miniscope and behavioral recordings should be moved to `csstorage\Will\RemoteReversal\Data` and should follow the folder hierarchy of mouse -> day (`YYYY_MM_DD_GoalsX`, where X∈[1-4] or `YYYY_MM_DD_Reversal`) -> session (`HH_MM_SS`). 
+
+Next, we will add the new dataset and its metadata (mouse info, file paths, etc.) into the SQLite database that lives in `csstorage\Will\database.sqlite`. To do this, run: 
+
+```
+from CircleTrack.sql import Database
+with Database(directory=r"Z:\Will", from_scratch=True) as db:
+     db.create()
+```
+
+Check that the mouse and its associated sessions have been added to the SQLite database using DB Browser for SQLite. There are three tables: mouse, project, and session. The mouse database should have the new mice data and the session database should have the new session directories. 
 
 # Minian
-Run the first session through Minian to get the optimal Minian parameters based on visual inspection. These will be your parameters for the same animal across sessions. Save the `.ipynb` to the session folder using the naming convention `MouseName_YYYY_MM_DD.ipynb`. Repeat for all sessions.
+Run the first session through Minian to get the optimal Minian parameters. These will be your parameters for the same animal across sessions. Save the `.ipynb` to the session folder using the naming convention `MouseName_YYYY_MM_DD.ipynb`. Repeat for all sessions.
 
 # Behavior
 My pipeline is set up to read both DeepLabCut (DLC) and ezTrack outputs. We will ignore DLC because the pipeline is too complicated and not worth documenting. To prepare the data for ezTrack, concatenate the behavioral files using the command below:
