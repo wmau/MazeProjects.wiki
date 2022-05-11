@@ -31,7 +31,7 @@ After clicking the velocity plot, an image will pop up of the mouse on the track
 
 Run `P.quick_manual_correct()` to repeat these steps, but skipping the step where you have to specify which frame to jump to. This function will automatically jump to frames where the mouse is teleporting. You still have to hit the arrow keys to scroll and the down arrow to jump to the next chunk of frames. 
 
-When you are finished with this step, run `P.final_save()`. 
+When you are finished with this step, run `P.final_save()`. You're now done with behavioral tracking for this session. Repeat for every session. 
 
 # Cell registration
 First we will convert the matrices of spatial footprints into `.mat` format. To do this, run:
@@ -59,4 +59,40 @@ Next, we switch back to Python and save the CellReg outputs in a Python-friendly
 from CaImaging.CellReg import CellRegObj
 C = CellRegObj(CellRegResults_folder)
 ```
-This will take a minute to run. 
+This will take a minute to run. After that you're done with cell registration.
+
+# Combining behavior and calcium imaging
+Next, we create the class instance and save `.pkl` files of high-level processed data. Run:
+```
+from CircleTrack.MiniscopeFunctions import CalciumSession
+C = CalciumSession(session_folder, local=False)
+```
+This will do a lot of stuff. It will sync miniscope and calcium imaging, compute place fields, compute ensembles, etc. Some of these steps will save `.pkl` files to your session folder because they take a long time to compute. 
+
+After this finishes running, we will transfer the `.pkl` files locally for faster loading. Make a copy of the session folder with identical directory hierarchy under `D:\Projects\RemoteReversal\Data\MouseName\Date\Session`. However, you definitely no longer need any video files in the local disk. And you should not need any Minian files either (those should be saved in `SyncedData.pkl`). Running `C = CalciumSession(session_folder, local=True)` should now work. Note that `session_folder` will still be the csstorage path, NOT the local path. My function automatically redirects to the local directory. Sorry for the vestigial code base. 
+
+# Loading up the entire database, with the newly added dataset
+In `CircleTrack.RecentReversal`, if you ran any aged mice, add them to the `aged_mice` list at the top of the `.py` file. Any mice not in this list will automatically be classified as young. Now, run the following: 
+```
+from CircleTrack.RecentReversal import RecentReversal
+RR = RecentReversal([
+            "Fornax",
+            "Gemini",
+            "Janus",
+            "Lyra",
+            "Miranda",
+            "Naiad",
+            "Oberon",
+            "Puck",
+            "Sao",
+            "Titania",
+            "Umbriel",
+            "Virgo",
+            "Ymir",
+            "Atlas",
+            "NEW MOUSE NAME"
+        ],
+        project_name="RemoteReversal",
+        behavior_only=False,
+    )
+```
