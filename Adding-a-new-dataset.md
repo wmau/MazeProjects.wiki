@@ -69,7 +69,7 @@ Next, we switch back to Python and save the CellReg outputs in a Python-friendly
 from CaImaging.CellReg import CellRegObj
 C = CellRegObj(CellRegResults_folder)
 ```
-This will take a minute to run. After that you're done with cell registration.
+This will take a minute to run and will load up the `.mat` files, do appropriate transformations, and save them as Python-friendly `.pkl` files. Future functions will call `CellRegObj` in order to load in `.pkl` files that it saved to your disk. After that you're done with cell registration.
 
 # Combining behavior and calcium imaging
 Next, we create the class instance and save `.pkl` files of high-level processed data. Run:
