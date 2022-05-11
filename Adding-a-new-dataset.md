@@ -50,7 +50,7 @@ from CaImaging.CellReg import SpatialFootprints
 S = SpatialFootprints(mouse_folder)
 S.make_mat()
 ```
-Make sure `S.session_paths` is a list of session folders. `S.make_mat()` will make `.mat` files from all the sessions discovered. 
+Before running `S.make_mat()`, make sure `S.session_paths` is a list of session folders. `S.make_mat()` will make `.mat` files from all the sessions discovered. 
 
 Open Matlab and run `CellReg;`. A GUI should pop up. 
 
