@@ -11,6 +11,8 @@ Next, we will add the new dataset and its metadata (mouse info, file paths, etc.
 from CircleTrack.sql import Database
 with Database(directory=r"Z:\Will", from_scratch=True) as db:
      db.create()
+
+If you are going to load data locally, move the `database.sqlite` folder into your local drive. 
 ```
 
 Check that the mouse and its associated sessions have been added to the SQLite database using DB Browser for SQLite. There are three tables: mouse, project, and session. The mouse database should have the new mice data and the session database should have the new session directories. 
