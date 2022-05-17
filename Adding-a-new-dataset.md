@@ -11,11 +11,9 @@ Next, we will add the new dataset and its metadata (mouse info, file paths, etc.
 from CircleTrack.sql import Database
 with Database(directory=r"Z:\Will", from_scratch=True) as db:
      db.create()
-
-If you are going to load data locally, move the `database.sqlite` folder into your local drive. 
 ```
 
-Check that the mouse and its associated sessions have been added to the SQLite database using DB Browser for SQLite. There are three tables: mouse, project, and session. The mouse database should have the new mice data and the session database should have the new session directories. 
+Check that the mouse and its associated sessions have been added to the SQLite database using DB Browser for SQLite. There are three tables: mouse, project, and session. The mouse database should have the new mice data and the session database should have the new session directories. If you are going to load data locally, move the `database.sqlite` folder into your local drive. 
 
 # Minian
 Run the first session through Minian to get the optimal Minian parameters. These will be your parameters for the same animal across sessions. Save the `.ipynb` to the session folder using the naming convention `MouseName_YYYY_MM_DD.ipynb`. Repeat for all sessions.
