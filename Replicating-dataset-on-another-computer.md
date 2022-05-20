@@ -18,7 +18,7 @@ from CircleTrack.BehaviorFunctions import Preprocess
 P = Preprocess(session_folder)
 ```
 5. STOP here if `P.meta["folder"]` is anything in `csstorage/Will` or you risk overwriting my data. Otherwise, run `P.find_outliers()` to find mistracks if you want. Or assume they are accurate. 
-6. `P.final_save()`. 
+6. `P.final_save()`. This saves a `csv` called `PreprocessedBehavior.csv` in the session folder.
 
 # From manually corrected behavior data. 
 Start here if you want to reproduce the dataset after manually corrected behavior data (`PreprocessedBehavior.csv`). Starting from here will significantly reduce the time you spend manually correcting behavior mistracks. 
