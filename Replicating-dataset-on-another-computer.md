@@ -10,13 +10,13 @@ https://github.com/wmau/memory_flexibility (private).
 3. Set up a PyCharm project or somehow `sys.path.extend()` the paths of all of these repositories in order for imports to work. 
 
 # From raw-ish data.
-Start here if you want to reproduce the dataset from ezTrack outputs + Minian + CellReg outputs. Do NOT run `P.find_outliers()` or `P.final_save()` in this section with a `P.meta["folder"]` as anything in the `csstorage\Will` folder or you risk overwriting my data. 
+Start here if you want to reproduce the dataset from ezTrack outputs + Minian + CellReg outputs. 
 1. Run below:
 ```
 from CircleTrack.BehaviorFunctions import Preprocess
 P = Preprocess(session_folder)
 ```
-2. `P.find_outliers()` to find mistracks if you want. Or assume they are accurate.
+2. STOP here if `P.meta["folder"]` is anything in `csstorage/Will` or you risk overwriting my data. Otherwise, run `P.find_outliers()` to find mistracks if you want. Or assume they are accurate. 
 3. `P.final_save()`. 
 
 # From manually corrected behavior data. 
