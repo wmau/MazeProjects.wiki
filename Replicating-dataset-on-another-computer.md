@@ -36,7 +36,7 @@ Start here if you want to reproduce the dataset after having synchronized the ca
 
 8. Replicate the directory tree from `csstorage\Will\RemoteReversal` on a local drive. 
 9. Copy `csstorage\Will\database.sqlite` to that same drive. It should live one directory above `RemoteReversal`. 
-10. Transfer the following files from each session into their `HH_MM_SS` session folders:
+10. Transfer the following files from each session into their `HH_MM_SS` session folders on the local drive:
 ```
 Assemblies.pkl
 PlaceFields.pkl
