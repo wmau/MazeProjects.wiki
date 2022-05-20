@@ -33,6 +33,7 @@ This should take a few minutes per session for it to run permutation tests to do
 
 # From synchronized data.
 Start here if you want to reproduce the dataset after having synchronized the calcium imaging and behavior. 
+
 8. Replicate the directory tree from `csstorage\Will\RemoteReversal` on a local drive. 
 9. Copy `csstorage\Will\database.sqlite` to that same drive. It should live one directory above `RemoteReversal`. 
 10. Transfer the following files from each session into their `HH_MM_SS` session folders:
